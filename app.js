@@ -87,7 +87,7 @@ function auth(type){
  <div class="auth-visual"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1000&q=90"><div class="auth-copy"><div class="eyebrow">CRAVE</div><h2>${admin?"Control the kitchen.":"Good food starts here."}</h2><p class="muted">${admin?"Manage menu, food photos, prices and orders.":"Discover meals made for your mood."}</p></div></div>
  <div class="auth-form"><div class="eyebrow">${admin?"Admin access":"Welcome to CRAVE"}</div><h1>${admin?"Admin Login":type==="login"?"Login":"Create account"}</h1>
  <p class="muted">${admin?"Demo credentials are shown below.":""}</p>
- ${admin?'<div class="security-note">Demo admin account<br><b>Email:</b> admin@crave.com<br><b>Password:</b> admin123</div>':""}
+ 
  <div class="form" style="margin-top:18px">${type==="signup"?'<label>Name<input id="name" class="input" placeholder="Your name" onkeydown="if(event.key===\'Enter\')doAuth(\''+type+'\')"></label>':""}
  <label>Email<input id="email" class="input" type="email" placeholder="you@example.com" autocomplete="email" value="${type==="login"?(localStorage.getItem("craveRememberEmail")||""):""}" onkeydown="if(event.key==='Enter')doAuth('${type}')"></label>
  <label>Password<span class="pw-field"><input id="password" class="input" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doAuth('${type}')"><button type="button" class="pw-toggle" onclick="togglePw()" aria-label="Show password"><svg id="pwIcon" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></span></label>
