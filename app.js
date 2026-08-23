@@ -86,7 +86,7 @@ function auth(type){
  return `<div class="auth-wall" id="authWall">${authBg()}<div class="auth-split">
  <div class="auth-visual"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1000&q=90"><div class="auth-copy"><div class="eyebrow">CRAVE</div><h2>${admin?"Control the kitchen.":"Good food starts here."}</h2><p class="muted">${admin?"Manage menu, food photos, prices and orders.":"Discover meals made for your mood."}</p></div></div>
  <div class="auth-form"><div class="eyebrow">${admin?"Admin access":"Welcome to CRAVE"}</div><h1>${admin?"Admin Login":type==="login"?"Login":"Create account"}</h1>
- <p class="muted">${admin?"Demo credentials are shown below.":"You must create an account or log in before using the ordering app."}</p>
+ <p class="muted">${admin?"Demo credentials are shown below.":""}</p>
  ${admin?'<div class="security-note">Demo admin account<br><b>Email:</b> admin@crave.com<br><b>Password:</b> admin123</div>':""}
  <div class="form" style="margin-top:18px">${type==="signup"?'<label>Name<input id="name" class="input" placeholder="Your name" onkeydown="if(event.key===\'Enter\')doAuth(\''+type+'\')"></label>':""}
  <label>Email<input id="email" class="input" type="email" placeholder="you@example.com" autocomplete="email" value="${type==="login"?(localStorage.getItem("craveRememberEmail")||""):""}" onkeydown="if(event.key==='Enter')doAuth('${type}')"></label>
