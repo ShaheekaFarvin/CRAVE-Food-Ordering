@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRAVE — Food Ordering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <div class="splash-glow"></div>
+  <div class="splash-sweep"></div>
+  <div class="splash-orb splash-orb-1"></div>
+  <div class="splash-orb splash-orb-2"></div>
+  <div class="splash-orb splash-orb-3"></div>
+  <div class="splash-logo">
+    <span class="splash-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v8a2 2 0 0 0 2 2v10M6 2v6M8 2v6M6 8h2M17 2c-1.7 0-3 2-3 5s1.3 5 3 5v10M17 2v20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="splash-word">CRAVE</span>
+  </div>
+  <div class="splash-tag">Fresh. Bold. Delivered.</div>
+</div>
+<div id="ambientBg" aria-hidden="true">
+  <span class="amb-sweep"></span>
+  <span class="amb-blob amb-blob-1"></span>
+  <span class="amb-blob amb-blob-2"></span>
+  <span class="amb-blob amb-blob-3"></span>
+  <span class="amb-blob amb-blob-4"></span>
+  <span class="amb-grain"></span>
+</div>
+<header class="header">
+  <div class="brand" onclick="go('home')"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v8a2 2 0 0 0 2 2v10M6 2v6M8 2v6M6 8h2M17 2c-1.7 0-3 2-3 5s1.3 5 3 5v10M17 2v20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> CRAVE</div>
+  <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav>
+    <button data-route="home" onclick="go('home')">Home</button>
+    <button data-route="menu" onclick="go('menu')">Menu</button>
+    <button data-route="offers" onclick="go('offers')">Offers</button>
+    <button data-route="favorites" onclick="go('favorites')">Favorites</button>
+    <button data-route="about" onclick="go('about')">About us</button>
+    <button data-route="admin" id="adminNav" class="hidden" onclick="go('admin')">Admin</button>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="go('cart')" aria-label="Cart">🛒 <span id="cartCount" class="badge">0</span></button>
+    <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light theme"><svg id="themeIcon" class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.4 8.4 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="currentColor"/></svg></button>
+    <button id="headerLogin" class="secondary-btn" onclick="go('login')">Login</button>
+    <button id="headerLogout" class="secondary-btn hidden" onclick="logout()">Logout</button>
+    <button id="avatarBtn" class="avatar" onclick="go('profile')">?</button>
+  </div>
+</header>
+<div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-panel">
+    <div class="mobile-menu-head"><b>CRAVE</b><button class="mobile-menu-close" onclick="toggleMobileMenu(false)" aria-label="Close menu">×</button></div>
+    <nav>
+      <button data-route="home" onclick="mobileGo('home')">Home</button>
+      <button data-route="menu" onclick="mobileGo('menu')">Menu</button>
+      <button data-route="offers" onclick="mobileGo('offers')">Offers</button>
+      <button data-route="favorites" onclick="mobileGo('favorites')">Favorites</button>
+      <button data-route="about" onclick="mobileGo('about')">About us</button>
+      <button data-route="admin" id="mobileAdminNav" class="hidden" onclick="mobileGo('admin')">Admin</button>
+    </nav>
+    <div class="mobile-menu-actions">
+      <button onclick="mobileGo('cart')">🛒 Cart <span id="mobileCartCount" class="badge">0</span></button>
+      <button id="mobileLogin" onclick="mobileGo('login')">Login</button>
+      <button id="mobileProfile" onclick="mobileGo('profile')">Profile</button>
+      <button id="mobileLogout" class="hidden mobile-logout" onclick="logout();toggleMobileMenu(false)">Logout</button>
+    </div>
+  </div>
+</div>
+
+<main id="app"></main>
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
